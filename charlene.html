@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Charlene 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      background: radial-gradient(circle at top, #ffe6f0, #fff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    /* Proposal-style entrance animation */
+    .box {
+      background: white;
+      padding: 45px 35px;
+      border-radius: 25px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+      max-width: 520px;
+      width: 90%;
+      transform: scale(0.7);
+      opacity: 0;
+      animation: popIn 1.2s ease forwards;
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes popIn {
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    h1 {
+      font-size: 30px;
+      margin-bottom: 10px;
+      color: #ff2f7a;
+    }
+
+    p {
+      font-size: 18px;
+      margin-bottom: 25px;
+      color: #444;
+      line-height: 1.4;
+    }
+
+    .name {
+      color: #ff2f7a;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    button {
+      padding: 12px 28px;
+      font-size: 18px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: 0.25s;
+      font-weight: bold;
+    }
+
+    #yesBtn {
+      background: #ff2f7a;
+      color: white;
+      margin-right: 10px;
+      box-shadow: 0 8px 18px rgba(255, 47, 122, 0.35);
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.08);
+    }
+
+    #noBtn {
+      background: #333;
+      color: white;
+      position: absolute;
+      left: 55%;
+      top: 68%;
+    }
+
+    #result {
+      margin-top: 25px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #ff2f7a;
+      display: none;
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0px); }
+    }
+
+    .flowers {
+      font-size: 42px;
+      margin-top: 15px;
+      display: none;
+      animation: fadeUp 1s ease forwards;
+    }
+
+    /* Floating hearts background */
+    .heart {
+      position: absolute;
+      font-size: 18px;
+      animation: floatUp 6s linear forwards;
+      opacity: 0.8;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 0.9;
+      }
+      to {
+        transform: translateY(-120vh) scale(1.8);
+        opacity: 0;
+      }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      animation: fall 3s linear forwards;
+      z-index: 999;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* Small note */
+    .note {
+      font-size: 13px;
+      margin-top: 18px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Music -->
+  <!-- NOTE: Some browsers block autoplay until user clicks once -->
+  <audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="box">
+    <h1>Hi <span class="name">Charlene</span> 💖</h1>
+    <p>
+      I have one important question... <br>
+      Will you go on a date with me? 🥺✨
+    </p>
+
+    <button id="yesBtn">YES 💘</button>
+    <button id="noBtn">NO 🙃</button>
+
+    <div id="result">I know you’d say yes, Charlene 💐</div>
+    <div class="flowers" id="flowers">🌷🌸🌹💐🌻🌺</div>
+
+    <div class="note">(Try pressing NO… if you can 😭)</div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const result = document.getElementById("result");
+    const flowers = document.getElementById("flowers");
+    const bgMusic = document.getElementById("bgMusic");
+
+    let yesScale = 1;
+
+    // Attempt autoplay music
+    window.addEventListener("load", () => {
+      bgMusic.play().catch(() => {
+        // Autoplay blocked — will play on first click
+      });
+    });
+
+    // If autoplay blocked, play on first user click
+    document.body.addEventListener("click", () => {
+      bgMusic.play().catch(() => {});
+    }, { once: true });
+
+    function moveNoButton() {
+      // Every time she tries NO, YES becomes bigger 😭
+      yesScale += 0.15;
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      const maxX = window.innerWidth - noBtn.offsetWidth - 30;
+      const maxY = window.innerHeight - noBtn.offsetHeight - 30;
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+    }
+
+    // NO button runs away
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("click", moveNoButton);
+
+    // YES button action
+    yesBtn.addEventListener("click", () => {
+      result.style.display = "block";
+      flowers.style.display = "block";
+
+      // Hide buttons
+      yesBtn.style.display = "none";
+      noBtn.style.display = "none";
+
+      // Confetti effect
+      for (let i = 0; i < 90; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.backgroundColor =
+          "hsl(" + Math.random() * 360 + ", 100%, 60%)";
+
+        confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        confetti.style.opacity = Math.random();
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 4000);
+      }
+    });
+
+    // Floating hearts generator
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💗";
+
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.bottom = "-20px";
+      heart.style.fontSize = (Math.random() * 20 + 12) + "px";
+      heart.style.opacity = Math.random();
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHeart, 450);
+  </script>
+
+</body>
+</html>
